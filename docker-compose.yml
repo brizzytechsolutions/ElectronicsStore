@@ -1,0 +1,23 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Your_strong_Password123"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqldata:/var/opt/mssql
+
+  api:
+    build: .
+    ports:
+      - "5080:8080"
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=ElectronicsStore;User Id=sa;Password=Your_strong_Password123;TrustServerCertificate=True;MultipleActiveResultSets=true"
+      ApiKey__Key: "docker-api-key-change-in-production"
+    depends_on:
+      - sqlserver
+
+volumes:
+  sqldata:

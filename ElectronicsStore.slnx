@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/ElectronicsStore.Domain/ElectronicsStore.Domain.csproj" />
+  <Project Path="src/ElectronicsStore.Application/ElectronicsStore.Application.csproj" />
+  <Project Path="src/ElectronicsStore.Infrastructure/ElectronicsStore.Infrastructure.csproj" />
+  <Project Path="src/ElectronicsStore.Api/ElectronicsStore.Api.csproj" />
+  <Project Path="tests/ElectronicsStore.Tests/ElectronicsStore.Tests.csproj" />
+</Solution>
